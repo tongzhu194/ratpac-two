@@ -61,7 +61,7 @@ Processor::Result PythonProc::DSEvent(DS::Root *ds) {
   TPython::Bind(ds, "ds");
   std::string cmd = fPyProcName + ".dsevent(ds)";
   // First cast to int since that is supported by TPyResult
-  int result = TPython::Eval(cmd.c_str());
+  int result = TPython::Exec(cmd.c_str());
   if (result == -1) Log::Die("Python exception.");
   return (Processor::Result)result;
 }
